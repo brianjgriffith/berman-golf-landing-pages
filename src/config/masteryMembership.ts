@@ -178,10 +178,13 @@ export const masteryMembership = {
  */
 export const blackFriday = {
   label: "Black Friday Special",
-  // Tue Dec 1, 12:00 AM ET (EST = UTC-5) = end of Mon Nov 30.
-  endsAt: new Date("2026-12-01T05:00:00Z"),
-  endsLabel: "Monday, November 30 at midnight ET",
-  endsShort: "Mon, Nov 30",
+  // Extended one day on Tue Dec 1, 2026: the Nov 30 recording finished
+  // processing late, so the replay went out a day late. Was Mon Nov 30.
+  // Wed Dec 2, 12:00 AM ET (EST = UTC-5) = end of Tue Dec 1, 12 hours
+  // before the kickoff call.
+  endsAt: new Date("2026-12-02T05:00:00Z"),
+  endsLabel: "Tuesday, December 1 at midnight ET",
+  endsShort: "Tue, Dec 1",
 
   stack: [
     { label: "Complete Senior Golf Mastery Curriculum", value: 4997 },
