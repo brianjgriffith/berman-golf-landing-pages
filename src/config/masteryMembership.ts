@@ -261,6 +261,125 @@ export function blackFridayLive(now: number = Date.now()): boolean {
     throw new Error("Black Friday: totalValue must equal stackTotal + bonusTotal.");
 }
 
+/**
+ * DECEMBER: WEEKLY CLASSES, NEXT-DAY ONBOARDING, PRICE GOES UP JAN 1
+ * (decided on the Dec 2, 2026 call with Jake, Blake and Brian).
+ *
+ * After Black Friday the offer goes back to the plain membership, plus:
+ *   1. A live GROUP ONBOARDING call with Jake the day after each class (Wed,
+ *      noon ET). That's the weekly urgency: "we start tomorrow." Join annual
+ *      by midnight ET the night before to be in that group (same cutoff
+ *      shape as Black Friday). Miss it and you're in the next group.
+ *   2. A TICKET TO JAKE'S 2027 IN-PERSON WORKSHOPS. Come to any or all of
+ *      them. Jake: "unofficially 24" planned across America, 24 is the
+ *      minimum. Not time-boxed (Brian: "it doesn't have to stop end of
+ *      year"). No dollar value was set, so none is shown.
+ *   3. PRICE GOES UP JAN 1: annual becomes $1,997 + a one-time $500
+ *      onboarding fee. Jake: "We are doing it. We're just not charging for
+ *      it." The onboarding is real work (Jan's), so the fee is too.
+ *
+ * All three are ANNUAL ONLY (Brian, Dec 2). The Black Friday bonuses are not
+ * carried over.
+ *
+ * Every piece comes down on its own (pages check per request), so the
+ * deadlines in the emails are real.
+ *
+ * ⚠️ The page only ANNOUNCES the Jan 1 increase. It does not charge it: the
+ * annual GHL checkout still bills $1,997. Before Jan 1, either add the $500
+ * to the GHL product + this config, or decide not to.
+ */
+export const december = {
+  /** Classes Tue 2 PM ET; onboarding Wed noon ET. Holiday weeks are recorded classes → Jan 6. */
+  onboardingCalls: [
+    {
+      // Wed Dec 9, 2026, 12:00 PM ET (EST = UTC-5). Follows the Tue Dec 8 class.
+      start: new Date("2026-12-09T17:00:00Z"),
+      label: "Wednesday, December 9 at 12:00 PM ET",
+      short: "Wed, Dec 9",
+      joinBy: new Date("2026-12-09T05:00:00Z"),
+      joinByLabel: "Tuesday, December 8 at midnight ET",
+    },
+    {
+      // Wed Dec 16, 12:00 PM ET. Follows the Tue Dec 15 class.
+      start: new Date("2026-12-16T17:00:00Z"),
+      label: "Wednesday, December 16 at 12:00 PM ET",
+      short: "Wed, Dec 16",
+      joinBy: new Date("2026-12-16T05:00:00Z"),
+      joinByLabel: "Tuesday, December 15 at midnight ET",
+    },
+    {
+      // Wed Jan 6, 2027, 12:00 PM ET. For everyone who joins Dec 16 – Jan 5
+      // (the holiday weeks run recorded classes, details still open).
+      start: new Date("2027-01-06T17:00:00Z"),
+      label: "Wednesday, January 6 at 12:00 PM ET",
+      short: "Wed, Jan 6",
+      joinBy: new Date("2027-01-06T05:00:00Z"),
+      joinByLabel: "Tuesday, January 5 at midnight ET",
+    },
+  ],
+
+  onboarding: {
+    label: "Live Group Onboarding with Dr. Jake",
+    body:
+      "Jake onboards your group live on Zoom and walks you through the 7 steps, and his team sets up your account with you, step by step, until your first swing is uploaded. Recorded if you can't make it.",
+  },
+
+  workshopTicket: {
+    label: "A Ticket to Dr. Jake's 2027 In-Person Workshops",
+    short: "2027 in-person workshop ticket",
+    body:
+      "In 2027 Jake is taking the class on the road: 24+ live workshops planned across America. As an annual member you can come to any of them. One near you, or every one.",
+  },
+
+  priceIncrease: {
+    // Fri Jan 1, 2027, 12:00 AM ET = end of Thu Dec 31.
+    at: new Date("2027-01-01T05:00:00Z"),
+    deadlineLabel: "Thursday, December 31 at midnight ET",
+    fee: 500,
+    /** What annual costs from Jan 1. */
+    newPrice: "$1,997 + a one-time $500 onboarding fee",
+  },
+} as const;
+
+export type OnboardingCall = (typeof december.onboardingCalls)[number];
+
+/** The group a new annual member joins right now, or null once the last cutoff passes. */
+export function nextOnboarding(now: number = Date.now()): OnboardingCall | null {
+  return december.onboardingCalls.find((c) => now < c.joinBy.getTime()) ?? null;
+}
+
+/** True until annual goes up on Jan 1. Check per request. */
+export function priceLockLive(now: number = Date.now()): boolean {
+  return now < december.priceIncrease.at.getTime();
+}
+
+/**
+ * Plain strings for the client components (Dates don't cross the server/client
+ * boundary). Black Friday takes precedence while it's live.
+ */
+export interface AnnualPerks {
+  onboarding: { label: string; short: string; joinByLabel: string } | null;
+  priceLockLive: boolean;
+}
+
+export function annualPerks(now: number = Date.now()): AnnualPerks {
+  const call = nextOnboarding(now);
+  return {
+    onboarding: call ? { label: call.label, short: call.short, joinByLabel: call.joinByLabel } : null,
+    priceLockLive: priceLockLive(now),
+  };
+}
+
+{
+  const calls = december.onboardingCalls;
+  for (let i = 0; i < calls.length; i++) {
+    if (calls[i].joinBy.getTime() >= calls[i].start.getTime())
+      throw new Error("December: an onboarding cutoff must come before its call.");
+    if (i > 0 && calls[i].joinBy.getTime() <= calls[i - 1].start.getTime())
+      throw new Error("December: onboarding calls must be in date order.");
+  }
+}
+
 /** True while the annual 1-on-1 bonus is still on offer. Check per request. */
 export function annualBonusLive(now: number = Date.now()): boolean {
   return now < masteryMembership.annualBonus.endsAt.getTime();

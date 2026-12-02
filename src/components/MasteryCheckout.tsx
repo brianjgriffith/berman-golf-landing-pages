@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { masteryMembership as mm, blackFriday as bf, usd, type MasteryPlan } from "@/config/masteryMembership";
+import { masteryMembership as mm, blackFriday as bf, december as dec, usd, type MasteryPlan, type AnnualPerks } from "@/config/masteryMembership";
 
 /**
  * Checkout for the Senior Golf Mastery membership. One component, two plans,
@@ -20,11 +20,15 @@ export default function MasteryCheckout({
   planKey,
   bonusLive,
   blackFridayLive = false,
+  perks,
 }: {
   planKey: "monthly" | "annual";
   bonusLive: boolean;
   blackFridayLive?: boolean;
+  perks?: AnnualPerks;
 }) {
+  // December perks (annual only) once Black Friday is over.
+  const showDec = !blackFridayLive && perks !== undefined;
   const plan: MasteryPlan = mm[planKey];
   const other: MasteryPlan = planKey === "monthly" ? mm.annual : mm.monthly;
   const isAnnual = planKey === "annual";
@@ -121,6 +125,35 @@ export default function MasteryCheckout({
                       </span>
                     </li>
                   )}
+                  {isAnnual && showDec && (
+                    <li className="flex items-start gap-2 font-semibold text-gray-900">
+                      <span aria-hidden>🎁</span>
+                      <span>
+                        {dec.onboarding.label}
+                        <span className="block font-normal text-gray-600 text-xs mt-0.5">
+                          {perks?.onboarding
+                            ? `Next group: ${perks.onboarding.label}. Join by ${perks.onboarding.joinByLabel} to start with it.`
+                            : "Live on Zoom with Jake, plus step-by-step setup from his team."}
+                        </span>
+                      </span>
+                    </li>
+                  )}
+                  {isAnnual && showDec && (
+                    <li className="flex items-start gap-2 font-semibold text-gray-900">
+                      <span aria-hidden>🎁</span>
+                      <span>
+                        {dec.workshopTicket.label}
+                        <span className="block font-normal text-gray-600 text-xs mt-0.5">
+                          24+ live workshops planned across America. Come to any of them.
+                        </span>
+                      </span>
+                    </li>
+                  )}
+                  {isAnnual && showDec && perks?.priceLockLive && (
+                    <li className="text-xs text-amber-800 font-semibold">
+                      From Jan 1, annual is {dec.priceIncrease.newPrice}. Join by Dec 31 and onboarding is included.
+                    </li>
+                  )}
                   {!isAnnual && (
                     <li className="flex items-start gap-2">
                       <svg className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
@@ -142,6 +175,7 @@ export default function MasteryCheckout({
                     Monthly is {other.price}{other.cadence}, cancel anytime.
                     {bonusLive && " (The free 1-on-1 with Dr. Jake is annual only.)"}
                     {blackFridayLive && " (The Black Friday bonuses are annual only.)"}
+                    {showDec && " (Group onboarding and the 2027 workshop ticket are annual only.)"}
                   </p>
                 </>
               ) : (
@@ -153,6 +187,8 @@ export default function MasteryCheckout({
                       ? ` and get a free 1-on-1 session with Dr. Jake (${mm.annualBonus.value} value) — through ${mm.annualBonus.endsLabel}.`
                       : blackFridayLive
                       ? ` and get the Black Friday bonuses (${usd(bf.bonusTotal)} value), including the live kickoff call with Dr. Jake — through ${bf.endsLabel}.`
+                      : showDec
+                      ? ` — ${mm.annualSavings} less than twelve months of monthly — and get live group onboarding with Dr. Jake plus a ticket to his 2027 in-person workshops.${perks?.priceLockLive ? " Annual goes up January 1." : ""}`
                       : ` — that's ${mm.annualSavings} less than twelve months of monthly.`}
                   </p>
                 </>

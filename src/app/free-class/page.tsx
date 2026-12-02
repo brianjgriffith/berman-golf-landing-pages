@@ -13,7 +13,7 @@ import JakeQuote from "@/components/JakeQuote";
 import Testimonials from "@/components/Testimonials";
 import RegistrationForm from "@/components/RegistrationForm";
 import Footer from "@/components/Footer";
-import { workshops } from "@/config/workshops";
+import { currentWorkshop } from "@/config/workshops";
 
 export const metadata: Metadata = {
   title: "Out-Drive Your Buddies | Free Live Class with Dr. Jake Berman",
@@ -25,7 +25,11 @@ export const metadata: Metadata = {
   },
 };
 
+// Per request: the class on offer flips to the next date when one ends.
+export const dynamic = "force-dynamic";
+
 export default function FreeClassPage() {
+  const workshops = [currentWorkshop()];
   return (
     <main className="min-h-screen">
       <Header />

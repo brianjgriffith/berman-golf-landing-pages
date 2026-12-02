@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { masteryMembership as mm, blackFriday as bf, usd } from "@/config/masteryMembership";
+import { masteryMembership as mm, blackFriday as bf, december as dec, usd, type AnnualPerks } from "@/config/masteryMembership";
 
 function Check({ className = "w-5 h-5 text-green-500" }: { className?: string }) {
   return (
@@ -55,12 +55,24 @@ const testimonialVideos = [
   },
 ];
 
-function buildFaqs(bonusLive: boolean) {
+function buildFaqs(bonusLive: boolean, perks: AnnualPerks, blackFridayLive: boolean) {
   const faqs = [
   {
     question: "What's the difference between monthly and annual?",
-    answer: `Everything inside is the same — the full curriculum, the monthly coaching calls, the Clubhouse, the library and challenges. Annual is ${mm.annual.price} for the year instead of ${mm.annualCompareAt} on monthly (you save ${mm.annualSavings}), ${bonusLive ? `and it comes with a free 1-on-1 session with Dr. Jake (${mm.annualBonus.value} value) if you join by ${mm.annualBonus.endsLabel}. Monthly doesn't include the 1-on-1.` : "and you pay once a year."}`,
+    answer: `Everything inside is the same — the full curriculum, the monthly coaching calls, the Clubhouse, the library and challenges. Annual is ${mm.annual.price} for the year instead of ${mm.annualCompareAt} on monthly (you save ${mm.annualSavings}), ${bonusLive ? `and it comes with a free 1-on-1 session with Dr. Jake (${mm.annualBonus.value} value) if you join by ${mm.annualBonus.endsLabel}. Monthly doesn't include the 1-on-1.` : blackFridayLive ? "and you pay once a year." : `and it comes with live group onboarding with Dr. Jake and a ticket to his 2027 in-person workshops. Monthly doesn't include those.`}`,
   },
+  {
+    question: "What's the 2027 workshop ticket? (Annual)",
+    answer: `${dec.workshopTicket.body} Your seat is included with the annual plan.`,
+  },
+  ...(perks.priceLockLive && !blackFridayLive
+    ? [
+        {
+          question: "What changes on January 1?",
+          answer: `The annual plan goes to ${dec.priceIncrease.newPrice}. The onboarding is real work (live onboarding with Jake, plus his team setting you up step by step), and right now it's included. Join by ${dec.priceIncrease.deadlineLabel} and you never pay the fee.`,
+        },
+      ]
+    : []),
   {
     question: "Can I cancel the monthly plan?",
     answer: "Yes. No long-term commitment — cancel whenever you like and you won't be billed again. Your access runs through the end of the month you've paid for.",
@@ -109,11 +121,16 @@ const BONUS_DEADLINE_LINE = `The free 1-on-1 comes with annual through ${mm.annu
 export default function MasteryMembershipPage({
   bonusLive,
   blackFridayLive,
+  perks,
 }: {
   bonusLive: boolean;
   blackFridayLive: boolean;
+  perks: AnnualPerks;
 }) {
-  const faqs = buildFaqs(bonusLive);
+  const faqs = buildFaqs(bonusLive, perks, blackFridayLive);
+  // December perks show once Black Friday is over (annual only).
+  const showDec = !blackFridayLive;
+  const decBanner = showDec && (perks.onboarding !== null || perks.priceLockLive);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
   return (
@@ -132,12 +149,30 @@ export default function MasteryMembershipPage({
               <span className="sm:hidden"> &middot; Ends {bf.endsShort}</span>
               {" "}&rarr;
             </a>
+          ) : decBanner ? (
+            <a
+              href="#annual-perks"
+              className="block bg-[#0f2a4a] hover:bg-[#0b2039] text-white text-center px-4 py-2.5 text-sm md:text-base"
+            >
+              {perks.onboarding ? (
+                <>
+                  <span className="font-extrabold uppercase tracking-widest">Next group starts {perks.onboarding.short}</span>
+                  <span className="hidden sm:inline">
+                    {" "}&middot; Join annual by {perks.onboarding.joinByLabel}
+                    {perks.priceLockLive && " · Price goes up Jan 1"}
+                  </span>
+                </>
+              ) : (
+                <span className="font-extrabold uppercase tracking-widest">Annual price goes up January 1</span>
+              )}
+              {" "}&rarr;
+            </a>
           ) : undefined
         }
       />
 
       {/* Hero */}
-      <section className={`${blackFridayLive ? "pt-36" : "pt-24"} pb-14 bg-gradient-to-br from-[#0f4c81] via-[#1565c0] to-[#1e88e5] text-white`}>
+      <section className={`${blackFridayLive || decBanner ? "pt-36" : "pt-24"} pb-14 bg-gradient-to-br from-[#0f4c81] via-[#1565c0] to-[#1e88e5] text-white`}>
         <div className="max-w-6xl mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div className="text-center lg:text-left">
@@ -178,6 +213,13 @@ export default function MasteryMembershipPage({
                 <p className="text-blue-200 text-sm mt-4">
                   Annual includes a free 1-on-1 with Dr. Jake ({mm.annualBonus.value} value) &mdash;
                   through {mm.annualBonus.endsLabel}.
+                </p>
+              )}
+              {showDec && (
+                <p className="text-white text-sm font-semibold mt-4">
+                  Annual comes with live group onboarding
+                  {perks.onboarding ? ` (next group: ${perks.onboarding.short} at noon ET)` : ""} and a ticket to
+                  Jake&apos;s 2027 in-person workshops.
                 </p>
               )}
             </div>
@@ -352,6 +394,55 @@ export default function MasteryMembershipPage({
             </div>
           )}
 
+          {showDec && (
+            <div id="annual-perks" className="mt-14 max-w-4xl mx-auto scroll-mt-36">
+              <div className="text-center mb-8">
+                <span className="inline-block bg-[#0f2a4a] text-white font-extrabold uppercase tracking-widest text-sm px-4 py-2 rounded-full mb-4">
+                  Annual Only
+                </span>
+                <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
+                  Join for the Year and You Also Get&hellip;
+                </h3>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-5">
+                <div className="bg-white rounded-2xl p-6 shadow-sm border-2 border-blue-100">
+                  <p className="text-xs font-bold tracking-widest uppercase text-[#1565c0] mb-1">
+                    {perks.onboarding ? `Next group: ${perks.onboarding.label}` : "Getting started"}
+                  </p>
+                  <h4 className="text-xl font-bold text-gray-900 mb-2">{dec.onboarding.label}</h4>
+                  <p className="text-gray-600">{dec.onboarding.body}</p>
+                  {perks.onboarding && (
+                    <p className="text-sm font-semibold text-gray-900 mt-3">
+                      Join by {perks.onboarding.joinByLabel} to start with this group.
+                    </p>
+                  )}
+                </div>
+                <div className="bg-white rounded-2xl p-6 shadow-sm border-2 border-blue-100">
+                  <p className="text-xs font-bold tracking-widest uppercase text-[#1565c0] mb-1">New for 2027</p>
+                  <h4 className="text-xl font-bold text-gray-900 mb-2">{dec.workshopTicket.label}</h4>
+                  <p className="text-gray-600">{dec.workshopTicket.body}</p>
+                </div>
+              </div>
+
+              {perks.priceLockLive && (
+                <div className="mt-6 bg-amber-50 border-2 border-amber-300 rounded-2xl p-6 text-center">
+                  <p className="text-xs font-bold tracking-widest uppercase text-amber-700 mb-1">Price goes up January 1</p>
+                  <p className="text-gray-800">
+                    From January 1, annual is <strong>{dec.priceIncrease.newPrice}</strong>. Join by{" "}
+                    {dec.priceIncrease.deadlineLabel} and onboarding is included. You never pay the fee.
+                  </p>
+                  <a
+                    href={mm.annual.checkoutPath}
+                    className="inline-block mt-4 bg-[#F26B4E] text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-[#e05a3d] uppercase tracking-wide"
+                  >
+                    Join Annual at {mm.annual.price}
+                  </a>
+                </div>
+              )}
+            </div>
+          )}
+
           {bonusLive && (
           <div className="mt-8 max-w-3xl mx-auto bg-gradient-to-r from-amber-50 to-yellow-50 border-2 border-amber-300 rounded-2xl p-6 md:p-8 flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
             <div className="text-5xl" aria-hidden>🎁</div>
@@ -466,7 +557,7 @@ export default function MasteryMembershipPage({
           </h2>
           <p className="text-gray-600 mb-14 text-center">
             Same membership either way. Annual saves you {mm.annualSavings}
-            {bonusLive ? " and adds a 1-on-1 with Jake." : blackFridayLive ? ` and, through ${bf.endsShort}, comes with the Black Friday bonuses.` : "."}
+            {bonusLive ? " and adds a 1-on-1 with Jake." : blackFridayLive ? ` and, through ${bf.endsShort}, comes with the Black Friday bonuses.` : " and comes with live group onboarding and a 2027 workshop ticket."}
           </p>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto items-stretch">
@@ -554,7 +645,16 @@ export default function MasteryMembershipPage({
                   <p className="text-gray-700 text-xs mt-2">Join by {bf.endsLabel}</p>
                 </div>
               ) : (
-                <div className="mb-8 flex-1" />
+                <div className="bg-blue-50 border-2 border-blue-200 rounded-xl p-4 mb-8 flex-1">
+                  <p className="font-extrabold text-[#0f4c81] uppercase text-sm mb-2">Annual also includes</p>
+                  <ul className="space-y-1 text-sm text-gray-800">
+                    <li>🎁 {dec.onboarding.label}{perks.onboarding ? ` (next: ${perks.onboarding.short})` : ""}</li>
+                    <li>🎁 {dec.workshopTicket.label}</li>
+                  </ul>
+                  {perks.priceLockLive && (
+                    <p className="text-gray-700 text-xs mt-2">Price goes up Jan 1. Join by Dec 31 and onboarding is included.</p>
+                  )}
+                </div>
               )}
 
               <a
@@ -763,6 +863,13 @@ export default function MasteryMembershipPage({
           {blackFridayLive && (
             <p className="text-white font-semibold mt-6 text-sm">
               Black Friday: annual comes with {usd(bf.bonusTotal)} in bonuses through {bf.endsLabel}.
+            </p>
+          )}
+          {showDec && (
+            <p className="text-white font-semibold mt-6 text-sm">
+              Annual comes with live group onboarding
+              {perks.onboarding ? ` (next group: ${perks.onboarding.short})` : ""} and a ticket to Jake&apos;s 2027 in-person workshops
+              {perks.priceLockLive ? `. Price goes up January 1.` : "."}
             </p>
           )}
           {bonusLive && (

@@ -35,7 +35,19 @@ export default function RegistrationForm({ workshops }: RegistrationFormProps) {
                   </p>
                 </div>
 
-                {/* GHL Embedded Form */}
+                {/* GHL Embedded Form (or a holding panel until the form exists) */}
+                {!workshop.form.formId ? (
+                  <div className="w-full rounded-xl bg-gray-50 border-2 border-dashed border-gray-300 p-8 text-center">
+                    <p className="text-xl font-bold text-gray-900 mb-2">Registration opens shortly</p>
+                    <p className="text-gray-600">
+                      Check back in a little while, or email{" "}
+                      <a href="mailto:distance@bermangolf.com" className="font-semibold text-[#F26B4E] hover:underline">
+                        distance@bermangolf.com
+                      </a>{" "}
+                      and we&apos;ll save you a seat.
+                    </p>
+                  </div>
+                ) : (
                 <div className="w-full min-h-[638px]">
                   <iframe
                     src={workshop.form.src}
@@ -55,6 +67,7 @@ export default function RegistrationForm({ workshops }: RegistrationFormProps) {
                     title={workshop.form.formName}
                   />
                 </div>
+                )}
 
                 {/* Trust Badges */}
                 <div className="mt-8 pt-8 border-t border-gray-200">

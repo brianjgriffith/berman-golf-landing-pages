@@ -1,28 +1,28 @@
 import { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { workshops, googleCalendarUrl } from "@/config/workshops";
+import { currentWorkshop, googleCalendarUrl, type Workshop } from "@/config/workshops";
 
 // Where the free-class GHL form lands after submit. The redirect itself is
-// set on the form in GHL ("(TM) 11.30.26 Webclass Sign Up Page" → On Submit →
+// set on each class's form in GHL (e.g. "(TM) 12.08.26 Webclass Sign Up Page" → On Submit →
 // Open URL → gaindistance.com/free-class/thank-you); nothing in this repo
 // sends people here.
 //
 // Date, time and calendar link all read config/workshops.ts, so re-dating the
-// class re-dates this page.
-
-const workshop = workshops[0];
+// class re-dates this page. Per request, so it follows /free-class from one
+// class to the next.
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "You're Registered | Free Live Class with Dr. Jake Berman",
-  description: `Your seat for the free live class with Dr. Jake Berman on ${workshop.date} at ${workshop.time} is saved.`,
+  description: "Your seat for the free live class with Dr. Jake Berman is saved.",
   robots: { index: false, follow: false },
 };
 
 // Step 01 promises the confirmation, not a join link — whether the link is in
 // that email is decided in GHL. If it is, say so here; if it isn't, the
 // reminder emails have to carry it. Don't promise a link the email lacks.
-const steps = [
+const buildSteps = (workshop: Workshop) => [
   {
     num: "01",
     title: "Check Your Email",
@@ -43,6 +43,8 @@ const steps = [
 ];
 
 export default function FreeClassThankYouPage() {
+  const workshop = currentWorkshop();
+  const steps = buildSteps(workshop);
   return (
     <main className="min-h-screen bg-[#f5ede0] text-[#1a365d]">
       <Header />

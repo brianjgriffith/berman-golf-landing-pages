@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { masteryMembership as mm, annualBonusLive, blackFriday as bf, kickoffUpcoming } from "@/config/masteryMembership";
+import { masteryMembership as mm, annualBonusLive, blackFriday as bf, kickoffUpcoming, nextOnboarding } from "@/config/masteryMembership";
 
 export const metadata: Metadata = {
   title: "Welcome to Senior Golf Mastery | Berman Golf",
@@ -17,6 +17,8 @@ export default function MasteryThankYouPage() {
   const bonusLive = annualBonusLive();
   // Shown until the call has happened, not just until the sale closes.
   const showKickoff = kickoffUpcoming();
+  // The December group this buyer joins (cutoff = midnight ET the night before).
+  const onboarding = showKickoff ? null : nextOnboarding();
 
   return (
     <main className="min-h-screen bg-gray-50">
@@ -86,6 +88,17 @@ export default function MasteryThankYouPage() {
             <p className="text-xs font-bold tracking-widest uppercase text-red-700 mb-2">Joined for the year during Black Friday?</p>
             <h3 className="text-2xl font-bold text-gray-900 mb-3">Save the Date: Live Kickoff Call With Dr. Jake</h3>
             <p className="text-gray-700">{bf.bonuses.find((b) => b.label.startsWith("Live Group Kickoff"))?.body} Look for an email with the link.</p>
+          </div>
+          )}
+
+          {onboarding && (
+          <div className="mt-10 max-w-3xl mx-auto bg-blue-50 border-2 border-blue-300 rounded-2xl p-6 md:p-8 text-center">
+            <p className="text-xs font-bold tracking-widest uppercase text-[#1565c0] mb-2">Joined for the year?</p>
+            <h3 className="text-2xl font-bold text-gray-900 mb-3">Your Group Starts {onboarding.label}</h3>
+            <p className="text-gray-700">
+              Live onboarding with Dr. Jake on Zoom. He walks your group through the 7 steps, and his team
+              gets you set up. It&apos;s recorded if you can&apos;t make it. Look for an email with the link.
+            </p>
           </div>
           )}
 
