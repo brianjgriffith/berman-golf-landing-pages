@@ -41,9 +41,8 @@ export const workshops: Workshop[] = [
     time: "2:00 PM ET",
     start: new Date("2026-12-15T19:00:00Z"),
     durationMinutes: 90,
-    // TODO(BERMAN): new GHL form "(TM) 12.15.26 Webclass Sign Up Page":
-    // form: ghlForm("<formId>", "(TM) 12.15.26 Webclass Sign Up Page"),
-    form: { src: "", id: "", formName: "", formId: "" },
+    // Live GHL form, added Dec 2, 2026.
+    form: ghlForm("LEJ29EpEEKmXdBrKeLap", "(TM) 12.15.26 Webclass Sign Up Page"),
   },
 ];
 
