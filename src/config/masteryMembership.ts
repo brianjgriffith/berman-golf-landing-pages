@@ -104,8 +104,13 @@ export const masteryMembership = {
     value: "$500",
     // Sun Nov 1, 12:00 AM ET (still EDT = UTC-4; DST ends 2 AM that day)
     // = end of Sat Oct 31.
-    endsAt: new Date("2026-11-01T04:00:00Z"),
-    endsLabel: "Saturday, October 31 at midnight ET",
+    // Dec 8, 2026: re-opened through Thu Dec 31. Jake pitched "a free 1-on-1
+    // with me, a $500 value" with annual on the Dec 8 free class (Roger bought
+    // on it), so it now stacks on top of the December perks (onboarding +
+    // workshop ticket). Fri Jan 1, 12:00 AM EST = 05:00Z.
+    // (Was Sun Nov 1 04:00Z / "Saturday, October 31 at midnight ET".)
+    endsAt: new Date("2027-01-01T05:00:00Z"),
+    endsLabel: "Thursday, December 31 at midnight ET",
   },
 
   /**

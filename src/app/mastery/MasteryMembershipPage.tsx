@@ -59,7 +59,7 @@ function buildFaqs(bonusLive: boolean, perks: AnnualPerks, blackFridayLive: bool
   const faqs = [
   {
     question: "What's the difference between monthly and annual?",
-    answer: `Everything inside is the same — the full curriculum, the monthly coaching calls, the Clubhouse, the library and challenges. Annual is ${mm.annual.price} for the year instead of ${mm.annualCompareAt} on monthly (you save ${mm.annualSavings}), ${bonusLive ? `and it comes with a free 1-on-1 session with Dr. Jake (${mm.annualBonus.value} value) if you join by ${mm.annualBonus.endsLabel}. Monthly doesn't include the 1-on-1.` : blackFridayLive ? "and you pay once a year." : `and it comes with live group onboarding with Dr. Jake and a ticket to his 2027 in-person workshops. Monthly doesn't include those.`}`,
+    answer: `Everything inside is the same — the full curriculum, the monthly coaching calls, the Clubhouse, the library and challenges. Annual is ${mm.annual.price} for the year instead of ${mm.annualCompareAt} on monthly (you save ${mm.annualSavings}), ${bonusLive ? `and it comes with live group onboarding with Dr. Jake, a ticket to his 2027 in-person workshops, and a free 1-on-1 session with Dr. Jake (${mm.annualBonus.value} value) if you join by ${mm.annualBonus.endsLabel}. Monthly doesn't include those.` : blackFridayLive ? "and you pay once a year." : `and it comes with live group onboarding with Dr. Jake and a ticket to his 2027 in-person workshops. Monthly doesn't include those.`}`,
   },
   {
     question: "What's the 2027 workshop ticket? (Annual)",
@@ -557,7 +557,7 @@ export default function MasteryMembershipPage({
           </h2>
           <p className="text-gray-600 mb-14 text-center">
             Same membership either way. Annual saves you {mm.annualSavings}
-            {bonusLive ? " and adds a 1-on-1 with Jake." : blackFridayLive ? ` and, through ${bf.endsShort}, comes with the Black Friday bonuses.` : " and comes with live group onboarding and a 2027 workshop ticket."}
+            {bonusLive ? " and comes with live group onboarding, a 2027 workshop ticket and a 1-on-1 with Jake." : blackFridayLive ? ` and, through ${bf.endsShort}, comes with the Black Friday bonuses.` : " and comes with live group onboarding and a 2027 workshop ticket."}
           </p>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto items-stretch">

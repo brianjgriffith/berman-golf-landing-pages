@@ -184,7 +184,7 @@ export default function MasteryCheckout({
                   <p className="text-gray-600 text-sm mb-3">
                     Go annual for {other.price}{other.cadence}
                     {bonusLive
-                      ? ` and get a free 1-on-1 session with Dr. Jake (${mm.annualBonus.value} value) — through ${mm.annualBonus.endsLabel}.`
+                      ? ` and get live group onboarding with Dr. Jake, a ticket to his 2027 in-person workshops, and a free 1-on-1 session with Dr. Jake (${mm.annualBonus.value} value) — through ${mm.annualBonus.endsLabel}.`
                       : blackFridayLive
                       ? ` and get the Black Friday bonuses (${usd(bf.bonusTotal)} value), including the live kickoff call with Dr. Jake — through ${bf.endsLabel}.`
                       : showDec
