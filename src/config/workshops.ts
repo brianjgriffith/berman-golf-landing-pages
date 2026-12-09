@@ -22,9 +22,8 @@ export interface Workshop {
 // iframe. Keep `date`/`time` and `start` in sync: the page shows the strings,
 // the calendar link uses `start`.
 //
-// ⚠️ After Dec 15 ends there's nothing next: the page keeps showing Dec 15.
-// The holiday weeks (Dec 22, Dec 29) are recorded classes. How people get in
-// is still open; decide and update this before Dec 15, 3:30 PM ET.
+// After Dec 15 ends, /free-class goes evergreen ("watch the class now"):
+// see config/evergreen.ts (decided Dec 9). Dec 15 stays the last entry here.
 export const workshops: Workshop[] = [
   {
     // Tue Dec 8, 2026, 2:00 PM ET (EST = UTC-5). Onboarding Wed Dec 9, noon.

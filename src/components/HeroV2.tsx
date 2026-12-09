@@ -5,9 +5,11 @@ import { Workshop } from "@/config/workshops";
 
 interface HeroV2Props {
   workshops: Workshop[];
+  /** Evergreen mode (config/evergreen.ts): "watch now" instead of a live date. */
+  evergreen?: boolean;
 }
 
-export default function HeroV2({ workshops }: HeroV2Props) {
+export default function HeroV2({ workshops, evergreen = false }: HeroV2Props) {
   return (
     <section className="pt-24 pb-12 md:pb-16 bg-gradient-to-br from-[#081a2e] via-[#0a2845] to-[#0f4c81] text-white">
       <div className="max-w-7xl mx-auto px-4 w-full">
@@ -17,7 +19,7 @@ export default function HeroV2({ workshops }: HeroV2Props) {
             {/* Eyebrow */}
             <div className="mb-5">
               <span className="inline-block bg-[#F26B4E] text-white font-bold tracking-widest uppercase text-xs md:text-sm px-5 py-2 rounded-full">
-                Free Live Class For Senior Golfers
+                {evergreen ? "Free Class For Senior Golfers · Watch Now" : "Free Live Class For Senior Golfers"}
               </span>
             </div>
 
@@ -33,7 +35,7 @@ export default function HeroV2({ workshops }: HeroV2Props) {
 
             {/* Body */}
             <p className="text-base md:text-lg text-white/90 leading-relaxed mb-6 max-w-xl mx-auto md:mx-0">
-              You don&apos;t need a new swing &mdash; you need a body that fires the right muscles in the right order. Join <strong className="text-white">Dr. Jake Berman (PT, DPT)</strong> for a free, live class on the biomechanics that add distance for senior golfers &mdash; no matter your age or handicap.
+              You don&apos;t need a new swing &mdash; you need a body that fires the right muscles in the right order. {evergreen ? "Watch" : "Join"} <strong className="text-white">Dr. Jake Berman (PT, DPT)</strong> {evergreen ? "teach his free class" : "for a free, live class"} on the biomechanics that add distance for senior golfers &mdash; no matter your age or handicap.
             </p>
 
             {/* Bullets */}
@@ -59,14 +61,16 @@ export default function HeroV2({ workshops }: HeroV2Props) {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
                 </svg>
                 <span className="text-base md:text-lg font-semibold text-white/95">
-                  Live Q&amp;A: Dr. Jake answers your specific swing questions.
+                  {evergreen
+                    ? "Three drills you can do at home today. No range, no course."
+                    : "Live Q&A: Dr. Jake answers your specific swing questions."}
                 </span>
               </li>
             </ul>
 
             {/* CTA */}
             <p className="text-white/80 text-xs md:text-sm font-bold uppercase tracking-widest mb-3">
-              Save Your Spot:
+              {evergreen ? "Start Watching:" : "Save Your Spot:"}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
               {workshops.map((workshop, index) => (
@@ -75,8 +79,10 @@ export default function HeroV2({ workshops }: HeroV2Props) {
                   href={`#register-${index}`}
                   className="btn-primary inline-block bg-[#F26B4E] text-white px-10 py-5 rounded-lg font-bold text-xl hover:bg-[#e05a3d] uppercase tracking-wide shadow-[0_10px_30px_rgba(242,107,78,0.45)] hover:shadow-[0_15px_40px_rgba(242,107,78,0.65)] hover:-translate-y-0.5 transition-all"
                 >
-                  <span className="block">Save My Spot &rarr;</span>
-                  <span className="block text-sm font-normal opacity-90">{workshop.date} at {workshop.time}</span>
+                  <span className="block">{evergreen ? "Watch The Class Now" : "Save My Spot"} &rarr;</span>
+                  <span className="block text-sm font-normal opacity-90">
+                    {evergreen ? "Free · starts right away" : `${workshop.date} at ${workshop.time}`}
+                  </span>
                 </a>
               ))}
             </div>

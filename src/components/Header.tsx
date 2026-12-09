@@ -6,6 +6,7 @@ import { seniorGolfMasteryCohort as cohort } from "@/config/cohort";
 import { twentyMoreYardsEvent, isWaitlist } from "@/config/events";
 import { clubhouse } from "@/config/clubhouse";
 import { masteryMembership } from "@/config/masteryMembership";
+import { evergreen, evergreenLive } from "@/config/evergreen";
 
 /**
  * `banner` renders a strip under the nav, inside the fixed header, so it stays
@@ -30,6 +31,13 @@ export default function Header({ banner }: { banner?: ReactNode } = {}) {
     // Replay page (poster): point warm viewers at the post-challenge offer.
     if (pathname === "/20-more-yards/replay") {
       return { text: "Choose Your Plan", href: `${masteryMembership.path}#join`, isPopup: false };
+    }
+    // Evergreen class: the watch page sells, the opt-in says "watch now".
+    if (pathname === evergreen.watchPath) {
+      return { text: "Choose Your Plan", href: `${masteryMembership.path}#join`, isPopup: false };
+    }
+    if (pathname === "/free-class" && evergreenLive()) {
+      return { text: "Watch Now", href: "#register", isPopup: false };
     }
     if (pathname === masteryMembership.path) {
       return { text: "Choose Your Plan", href: "#join", isPopup: false };

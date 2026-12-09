@@ -343,7 +343,33 @@ export const december = {
     fee: 500,
     /** What annual costs from Jan 1. */
     newPrice: "$1,997 + a one-time $500 onboarding fee",
+    /**
+     * Dec 9, 2026 (Jake + Brian): sell Jan 1 as "$1,000 more". Two things
+     * change at once: the $500 onboarding becomes a fee, and the free 1-on-1
+     * with Jake (`masteryMembership.annualBonus`, "$500 value") goes away.
+     * Jake asked for this framing, so it overrides the usual no-value-totals
+     * rule for this one line. The build checks fee + 1-on-1 = increase.
+     */
+    oneOnOneValue: 500,
+    increase: 1000,
+    increaseLabel: "$1,000",
+    whatChanges:
+      "The $500 onboarding becomes a fee, and the free 1-on-1 with Jake (a $500 value) goes away.",
   },
+
+  /**
+   * "Only N more at this price" (Dec 9, 2026). Brian: the number comes from
+   * the goal, 25 paid-in-full annual members; 15 were left to reach it on
+   * Dec 9. Set it after the Dec 15 class and lower it as annual sales come in
+   * (it's updated by hand, so it can lag a sale or two over the holidays).
+   *
+   * null = hidden. It only shows while the Jan 1 price lock is live.
+   *
+   * ⚠️ It has to be real: when it reaches 0, the $1,997-with-onboarding-and-
+   * 1-on-1 offer has to actually close (move `priceIncrease.at` and
+   * `masteryMembership.annualBonus.endsAt` up to that moment), not keep selling.
+   */
+  spotsLeft: null as number | null,
 } as const;
 
 export type OnboardingCall = (typeof december.onboardingCalls)[number];
@@ -365,6 +391,8 @@ export function priceLockLive(now: number = Date.now()): boolean {
 export interface AnnualPerks {
   onboarding: { label: string; short: string; joinByLabel: string } | null;
   priceLockLive: boolean;
+  /** "Only N more at this price", or null when hidden / after Jan 1. */
+  spotsLeft: number | null;
 }
 
 export function annualPerks(now: number = Date.now()): AnnualPerks {
@@ -372,7 +400,18 @@ export function annualPerks(now: number = Date.now()): AnnualPerks {
   return {
     onboarding: call ? { label: call.label, short: call.short, joinByLabel: call.joinByLabel } : null,
     priceLockLive: priceLockLive(now),
+    spotsLeft: priceLockLive(now) ? december.spotsLeft : null,
   };
+}
+
+{
+  const pi = december.priceIncrease;
+  if (pi.fee + pi.oneOnOneValue !== pi.increase || pi.increaseLabel !== `$${pi.increase.toLocaleString("en-US")}`)
+    throw new Error("December: the Jan 1 increase must equal the onboarding fee + the 1-on-1 value.");
+  if (pi.at.getTime() !== masteryMembership.annualBonus.endsAt.getTime())
+    throw new Error("December: the 1-on-1 has to end exactly when the price goes up, or '$1,000 more' isn't true.");
+  if (december.spotsLeft !== null && (!Number.isInteger(december.spotsLeft) || december.spotsLeft < 0))
+    throw new Error("December: spotsLeft must be a whole number ≥ 0, or null.");
 }
 
 {

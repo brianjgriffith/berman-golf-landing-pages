@@ -5,19 +5,23 @@ import { Workshop } from "@/config/workshops";
 
 interface RegistrationFormProps {
   workshops: Workshop[];
+  /** Evergreen mode (config/evergreen.ts): "watch now" instead of a live date. */
+  evergreen?: boolean;
 }
 
-export default function RegistrationForm({ workshops }: RegistrationFormProps) {
+export default function RegistrationForm({ workshops, evergreen = false }: RegistrationFormProps) {
 
   return (
     <section id="register" className="py-20 bg-gradient-to-br from-[#0f4c81] via-[#1565c0] to-[#1e88e5]">
       <div className="max-w-5xl mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">
-            Reserve Your Free Spot
+            {evergreen ? "Watch The Free Class Now" : "Reserve Your Free Spot"}
           </h2>
           <p className="text-white/80 text-lg">
-            Limited spots available — register now
+            {evergreen
+              ? "Tell us where to send it, and the class opens on the next page"
+              : "Limited spots available — register now"}
           </p>
         </div>
 
@@ -28,23 +32,29 @@ export default function RegistrationForm({ workshops }: RegistrationFormProps) {
                 {/* Form Header */}
                 <div className="text-center mb-8">
                   <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-                    {workshop.date}
+                    {evergreen ? "Free Class · Watch Today" : workshop.date}
                   </h3>
                   <p className="text-gray-600 mb-3">
-                    at <strong>{workshop.time}</strong>
+                    {evergreen ? (
+                      <>About an hour · <strong>bring a club</strong></>
+                    ) : (
+                      <>at <strong>{workshop.time}</strong></>
+                    )}
                   </p>
                 </div>
 
                 {/* GHL Embedded Form (or a holding panel until the form exists) */}
                 {!workshop.form.formId ? (
                   <div className="w-full rounded-xl bg-gray-50 border-2 border-dashed border-gray-300 p-8 text-center">
-                    <p className="text-xl font-bold text-gray-900 mb-2">Registration opens shortly</p>
+                    <p className="text-xl font-bold text-gray-900 mb-2">
+                      {evergreen ? "The class is being uploaded" : "Registration opens shortly"}
+                    </p>
                     <p className="text-gray-600">
                       Check back in a little while, or email{" "}
                       <a href="mailto:distance@bermangolf.com" className="font-semibold text-[#F26B4E] hover:underline">
                         distance@bermangolf.com
                       </a>{" "}
-                      and we&apos;ll save you a seat.
+                      {evergreen ? "and we'll send you the link." : "and we'll save you a seat."}
                     </p>
                   </div>
                 ) : (
@@ -89,7 +99,7 @@ export default function RegistrationForm({ workshops }: RegistrationFormProps) {
                         <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
                         <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
                       </svg>
-                      <span>Replay Sent to Email</span>
+                      <span>{evergreen ? "Watch Right Away" : "Replay Sent to Email"}</span>
                     </div>
                   </div>
                 </div>

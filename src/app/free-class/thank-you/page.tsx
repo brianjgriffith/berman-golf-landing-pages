@@ -1,7 +1,9 @@
 import { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { redirect } from "next/navigation";
 import { currentWorkshop, googleCalendarUrl, type Workshop } from "@/config/workshops";
+import { evergreen, evergreenLive } from "@/config/evergreen";
 
 // Where the free-class GHL form lands after submit. The redirect itself is
 // set on each class's form in GHL (e.g. "(TM) 12.08.26 Webclass Sign Up Page" → On Submit →
@@ -43,6 +45,9 @@ const buildSteps = (workshop: Workshop) => [
 ];
 
 export default function FreeClassThankYouPage() {
+  // Evergreen: there's no seat to save. Anyone landing here (an old live-class
+  // form redirect, a bookmark) goes straight to the class.
+  if (evergreenLive()) redirect(evergreen.watchPath);
   const workshop = currentWorkshop();
   const steps = buildSteps(workshop);
   return (

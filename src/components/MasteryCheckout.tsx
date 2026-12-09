@@ -151,7 +151,7 @@ export default function MasteryCheckout({
                   )}
                   {isAnnual && showDec && perks?.priceLockLive && (
                     <li className="text-xs text-amber-800 font-semibold">
-                      From Jan 1, annual is {dec.priceIncrease.newPrice}. Join by Dec 31 and onboarding is included.
+                      Annual goes up {dec.priceIncrease.increaseLabel} on Jan 1: {dec.priceIncrease.whatChanges} Join by Dec 31 and you get both.
                     </li>
                   )}
                   {!isAnnual && (
@@ -188,7 +188,7 @@ export default function MasteryCheckout({
                       : blackFridayLive
                       ? ` and get the Black Friday bonuses (${usd(bf.bonusTotal)} value), including the live kickoff call with Dr. Jake — through ${bf.endsLabel}.`
                       : showDec
-                      ? ` — ${mm.annualSavings} less than twelve months of monthly — and get live group onboarding with Dr. Jake plus a ticket to his 2027 in-person workshops.${perks?.priceLockLive ? " Annual goes up January 1." : ""}`
+                      ? ` — ${mm.annualSavings} less than twelve months of monthly — and get live group onboarding with Dr. Jake plus a ticket to his 2027 in-person workshops.${perks?.priceLockLive ? ` Annual goes up ${dec.priceIncrease.increaseLabel} on January 1.` : ""}`
                       : ` — that's ${mm.annualSavings} less than twelve months of monthly.`}
                   </p>
                 </>

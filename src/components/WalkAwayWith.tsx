@@ -1,12 +1,24 @@
 interface WalkAwayWithProps {
   title?: string;
   variant?: "default" | "poster";
+  /** Evergreen mode: the class is a recording, so drop the "this isn't a recording" line. */
+  evergreen?: boolean;
 }
 
 export default function WalkAwayWith({
   title = "What You'll Walk Away With:",
   variant = "default",
+  evergreen = false,
 }: WalkAwayWithProps = {}) {
+  const closer = evergreen ? (
+    <>
+      <strong>Plus, three drills you can start today.</strong> On your feet, at home, with whatever club you&apos;ve got.
+    </>
+  ) : (
+    <>
+      <strong>Plus, Dr. Jake answers YOUR specific questions live.</strong> This isn&apos;t a recording.
+    </>
+  );
   const isPoster = variant === "poster";
 
   const benefits = [
@@ -42,7 +54,7 @@ export default function WalkAwayWith({
 
             <div className="bg-[#1a365d] text-[#f5ede0] p-6">
               <p className="font-serif text-lg leading-relaxed">
-                <strong className="font-bold">Plus, Dr. Jake answers YOUR specific questions live.</strong> This isn&apos;t a recording.
+                {closer}
               </p>
             </div>
           </div>
@@ -83,7 +95,7 @@ export default function WalkAwayWith({
 
           <div className="bg-[#2B5BAF] text-white p-6 rounded-xl">
             <p className="text-lg">
-              <strong>Plus, Dr. Jake answers YOUR specific questions live.</strong> This isn&apos;t a recording.
+              {closer}
             </p>
           </div>
         </div>
