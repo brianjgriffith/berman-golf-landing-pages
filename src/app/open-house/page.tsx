@@ -124,10 +124,10 @@ export default function OpenHousePage() {
                       </p>
                     </div>
                   ) : (
-                    <div className="w-full min-h-[500px]">
+                    <div className="w-full min-h-[600px]">
                       <iframe
                         src={form.src}
-                        style={{ width: "100%", height: "500px", border: "none", borderRadius: "3px" }}
+                        style={{ width: "100%", height: "600px", border: "none", borderRadius: "3px" }}
                         id={form.id}
                         data-layout='{"id":"INLINE"}'
                         data-trigger-type="alwaysShow"
@@ -137,7 +137,7 @@ export default function OpenHousePage() {
                         data-deactivation-type="neverDeactivate"
                         data-deactivation-value=""
                         data-form-name={form.formName}
-                        data-height="500"
+                        data-height="600"
                         data-layout-iframe-id={form.id}
                         data-form-id={form.formId}
                         title={form.formName}
