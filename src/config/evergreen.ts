@@ -35,7 +35,7 @@ export const evergreen = {
   watchPath: "/free-class/watch",
 
   /** GHL form for the evergreen opt-in. Empty formId = not built yet. */
-  form: ghlForm("", "(TM) Evergreen Webclass Sign Up Page") as Workshop["form"],
+  form: ghlForm("TuhxlnXSXF5GLm65mgyA", "(TM) Evergreen Webclass Sign Up Page") as Workshop["form"],
 
   /** Unlisted YouTube ID of the Dec 15 recording. Empty = not uploaded yet. */
   youtubeId: "",
