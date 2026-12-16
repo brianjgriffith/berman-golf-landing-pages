@@ -31,7 +31,7 @@ export const openHouse = {
   form: ghlForm("Y7g95p2Qg67E74NahlbR", "(TM) 12.22.26 Open House Sign Up") as Workshop["form"],
 
   /** Jake's Zoom link for the call. Empty = not sent yet. */
-  zoomUrl: "",
+  zoomUrl: "https://us02web.zoom.us/j/83023759092?pwd=JzPGhctdgSQBBQYsASIRU22CfEzWyc.1",
 } as const;
 
 export function openHouseOver(now: number = Date.now()): boolean {
