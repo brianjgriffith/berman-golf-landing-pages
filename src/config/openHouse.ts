@@ -28,7 +28,7 @@ export const openHouse = {
   time: "12:00 PM ET",
   zones: "11 AM Central · 10 AM Mountain · 9 AM Pacific · 5 PM UK",
 
-  form: ghlForm("", "(TM) 12.22.26 Open House Sign Up") as Workshop["form"],
+  form: ghlForm("Y7g95p2Qg67E74NahlbR", "(TM) 12.22.26 Open House Sign Up") as Workshop["form"],
 
   /** Jake's Zoom link for the call. Empty = not sent yet. */
   zoomUrl: "",
