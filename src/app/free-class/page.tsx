@@ -14,7 +14,7 @@ import Testimonials from "@/components/Testimonials";
 import RegistrationForm from "@/components/RegistrationForm";
 import Footer from "@/components/Footer";
 import { currentWorkshop, type Workshop } from "@/config/workshops";
-import { evergreen, evergreenLive } from "@/config/evergreen";
+import { evergreen, evergreenLive, evergreenVideoId } from "@/config/evergreen";
 import { openHouseOver } from "@/config/openHouse";
 import { redirect } from "next/navigation";
 
@@ -44,7 +44,7 @@ export default function FreeClassPage() {
   // people to the Dec 22 open house instead of a "being uploaded" page. After
   // the open house ends it falls back to the evergreen page (the open house
   // page links back here, so this must stop then or it would loop).
-  if (isEvergreen && !evergreen.youtubeId && !openHouseOver()) redirect("/open-house");
+  if (isEvergreen && !evergreenVideoId() && !openHouseOver()) redirect("/open-house");
   // In evergreen mode the "workshop" is just a carrier for the evergreen form;
   // its date/time strings are never shown.
   const workshops: Workshop[] = isEvergreen

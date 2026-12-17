@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { evergreen } from "@/config/evergreen";
+import { evergreen, evergreenVideoId } from "@/config/evergreen";
 import {
   masteryMembership as mm,
   december as dec,
@@ -34,6 +34,7 @@ export default function FreeClassWatchPage() {
   const perks = annualPerks();
   const bonusLive = annualBonusLive();
   const pi = dec.priceIncrease;
+  const videoId = evergreenVideoId();
 
   const annualIncludes = [
     "The full 7-step Berman Method, Address to Finish, done at home",
@@ -64,11 +65,11 @@ export default function FreeClassWatchPage() {
             age. Stand up, find a little space, and do the drills with me.
           </p>
 
-          {evergreen.youtubeId ? (
+          {videoId ? (
             <div className="relative w-full aspect-video bg-black shadow-[0_20px_50px_rgba(26,54,93,0.25)] border-2 border-[#1a365d]">
               <iframe
                 className="absolute inset-0 w-full h-full"
-                src={`https://www.youtube-nocookie.com/embed/${evergreen.youtubeId}?rel=0&modestbranding=1`}
+                src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0&modestbranding=1`}
                 title="Free class with Dr. Jake Berman"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
@@ -84,7 +85,7 @@ export default function FreeClassWatchPage() {
               </div>
             </div>
           )}
-          {evergreen.youtubeId && evergreen.chapters && (
+          {videoId && evergreen.chapters && (
             <p className="mt-4 text-sm font-bold uppercase tracking-[0.15em] text-[#1a365d]/70">{evergreen.chapters}</p>
           )}
         </div>

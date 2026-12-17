@@ -1,4 +1,5 @@
 import { ghlForm, type Workshop } from "@/config/workshops";
+import { masteryMembership } from "@/config/masteryMembership";
 
 /**
  * EVERGREEN FREE CLASS (decided Dec 9, 2026, Jake + Brian).
@@ -27,6 +28,10 @@ import { ghlForm, type Workshop } from "@/config/workshops";
  *      and attach the evergreen email workflow (EG-1 … EG-5).
  *   2. `youtubeId`: the unlisted upload of the Dec 15 recording. Until it's
  *      set, /free-class/watch shows a holding panel instead of the player.
+ *      Set Dec 16: two uploads of the same cut (class + Jake's pitch at 45:09).
+ *      The "through Dec 31" one includes Jake's "join before January 1st,
+ *      $1,000 more after" clip; at Jan 1 (same instant the 1-on-1 ends) the
+ *      page switches per request to the upload without it.
  */
 export const evergreen = {
   /** Tue Dec 15, 2026, 3:30 PM ET (EST = UTC-5): the last live class has ended. */
@@ -37,8 +42,14 @@ export const evergreen = {
   /** GHL form for the evergreen opt-in. Empty formId = not built yet. */
   form: ghlForm("TuhxlnXSXF5GLm65mgyA", "(TM) Evergreen Webclass Sign Up Page") as Workshop["form"],
 
-  /** Unlisted YouTube ID of the Dec 15 recording. Empty = not uploaded yet. */
-  youtubeId: "",
+  /** Unlisted YouTube IDs of the Dec 15 recording. Use evergreenVideoId(). */
+  youtube: {
+    /** "CUT v2 (with pitch, through Dec 31)": includes the Jan 1 deadline clip. */
+    throughDec31: "RH8Z2cnIU6o",
+    /** "CUT v2 (with pitch, from Jan 1)": same video minus that clip. */
+    fromJan1: "wAZ-Bv8Sv_k",
+    switchAt: masteryMembership.annualBonus.endsAt, // Fri Jan 1, 2027, 12:00 AM ET
+  },
 
   /** "Class starts at 5:00, drills at 12:00": shown under the player when set. */
   chapters: "",
@@ -47,4 +58,10 @@ export const evergreen = {
 /** True once /free-class should be the evergreen "watch now" page. */
 export function evergreenLive(now: number = Date.now()): boolean {
   return now >= evergreen.startsAt.getTime();
+}
+
+/** The YouTube ID to show right now. Empty string = not uploaded yet. */
+export function evergreenVideoId(now: number = Date.now()): string {
+  const y = evergreen.youtube;
+  return now < y.switchAt.getTime() ? y.throughDec31 : y.fromJan1;
 }
