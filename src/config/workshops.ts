@@ -23,7 +23,12 @@ export interface Workshop {
 // the calendar link uses `start`.
 //
 // After Dec 15 ends, /free-class goes evergreen ("watch the class now"):
-// see config/evergreen.ts (decided Dec 9). Dec 15 stays the last entry here.
+// see config/evergreen.ts (decided Dec 9). Evergreen runs through Dec 31.
+//
+// January 2027 (decided Dec 16, Jake + Brian): from Fri Jan 1, /free-class is a
+// live class again, Tue Jan 5 at 2 PM. While evergreen is on, currentWorkshop()
+// already returns Jan 5, but the page only uses it as a carrier for the
+// evergreen form, so nothing about Jan 5 shows before Jan 1.
 export const workshops: Workshop[] = [
   {
     // Tue Dec 8, 2026, 2:00 PM ET (EST = UTC-5). Onboarding Wed Dec 9, noon.
@@ -42,6 +47,18 @@ export const workshops: Workshop[] = [
     durationMinutes: 90,
     // Live GHL form, added Dec 2, 2026.
     form: ghlForm("LEJ29EpEEKmXdBrKeLap", "(TM) 12.15.26 Webclass Sign Up Page"),
+  },
+  {
+    // Tue Jan 5, 2027, 2:00 PM ET (EST = UTC-5). Buyers join the Wed Jan 6
+    // noon onboarding (config/masteryMembership.ts → december).
+    // Takes over /free-class on Fri Jan 1 (evergreen.endsAt).
+    date: "Tuesday, January 5th",
+    time: "2:00 PM ET",
+    start: new Date("2027-01-05T19:00:00Z"),
+    durationMinutes: 90,
+    // ⚠️ GHL form not built yet: until formId is set the page shows
+    // "registration opens shortly". Set its redirect to /free-class/thank-you.
+    form: ghlForm("", "(TM) 01.05.27 Webclass Sign Up Page"),
   },
 ];
 

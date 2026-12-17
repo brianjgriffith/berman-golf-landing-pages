@@ -37,6 +37,13 @@ export const evergreen = {
   /** Tue Dec 15, 2026, 3:30 PM ET (EST = UTC-5): the last live class has ended. */
   startsAt: new Date("2026-12-15T20:30:00Z"),
 
+  /**
+   * Fri Jan 1, 2027, 12:00 AM ET (05:00Z): evergreen ends and /free-class goes
+   * back to a live class, Tue Jan 5 (config/workshops.ts). Decided Dec 16.
+   * /free-class/watch stays up for people already in the EG emails.
+   */
+  endsAt: new Date("2027-01-01T05:00:00Z"),
+
   watchPath: "/free-class/watch",
 
   /** GHL form for the evergreen opt-in. Empty formId = not built yet. */
@@ -55,9 +62,9 @@ export const evergreen = {
   chapters: "",
 } as const;
 
-/** True once /free-class should be the evergreen "watch now" page. */
+/** True while /free-class is the evergreen "watch now" page (Dec 15 class end → Dec 31). */
 export function evergreenLive(now: number = Date.now()): boolean {
-  return now >= evergreen.startsAt.getTime();
+  return now >= evergreen.startsAt.getTime() && now < evergreen.endsAt.getTime();
 }
 
 /** The YouTube ID to show right now. Empty string = not uploaded yet. */
