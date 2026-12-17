@@ -58,7 +58,7 @@ export const workshops: Workshop[] = [
     durationMinutes: 90,
     // ⚠️ GHL form not built yet: until formId is set the page shows
     // "registration opens shortly". Set its redirect to /free-class/thank-you.
-    form: ghlForm("", "(TM) 01.05.27 Webclass Sign Up Page"),
+    form: ghlForm("Tuwf0FWwquTVMTEmoJLe", "(TM) 01.05.27 Webclass Sign Up Page"),
   },
 ];
 
