@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { masteryMembership as mm, blackFriday as bf, december as dec, usd, type MasteryPlan, type AnnualPerks } from "@/config/masteryMembership";
+import { membershipFor, blackFriday as bf, december as dec, usd, type MasteryPlan, type AnnualPerks, type SgmChannel } from "@/config/masteryMembership";
 
 /**
  * Checkout for the Senior Golf Mastery membership. One component, two plans,
@@ -21,12 +21,16 @@ export default function MasteryCheckout({
   bonusLive,
   blackFridayLive = false,
   perks,
+  channel = "mastery",
 }: {
   planKey: "monthly" | "annual";
   bonusLive: boolean;
   blackFridayLive?: boolean;
   perks?: AnnualPerks;
+  /** "events" = the /sgm mirror: its own GHL forms and links. */
+  channel?: SgmChannel;
 }) {
+  const mm = membershipFor(channel);
   // December perks (annual only) once Black Friday is over.
   const showDec = !blackFridayLive && perks !== undefined;
   const plan: MasteryPlan = mm[planKey];

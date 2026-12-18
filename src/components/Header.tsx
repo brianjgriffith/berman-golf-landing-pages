@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { seniorGolfMasteryCohort as cohort } from "@/config/cohort";
 import { twentyMoreYardsEvent, isWaitlist } from "@/config/events";
 import { clubhouse } from "@/config/clubhouse";
-import { masteryMembership } from "@/config/masteryMembership";
+import { masteryMembership, eventsMembership } from "@/config/masteryMembership";
 import { evergreen, evergreenLive } from "@/config/evergreen";
 
 /**
@@ -21,7 +21,8 @@ export default function Header({ banner }: { banner?: ReactNode } = {}) {
     if (
       pathname === "/20-more-yards/thank-you" ||
       pathname === "/senior-golf-mastery/thank-you" ||
-      pathname === masteryMembership.thankYouPath
+      pathname === masteryMembership.thankYouPath ||
+      pathname === eventsMembership.thankYouPath
     ) {
       return { text: "Need Help?", href: "mailto:distance@bermangolf.com", isPopup: false };
     }
@@ -39,7 +40,7 @@ export default function Header({ banner }: { banner?: ReactNode } = {}) {
     if (pathname === "/free-class" && evergreenLive()) {
       return { text: "Watch Now", href: "#register", isPopup: false };
     }
-    if (pathname === masteryMembership.path) {
+    if (pathname === masteryMembership.path || pathname === eventsMembership.path) {
       return { text: "Choose Your Plan", href: "#join", isPopup: false };
     }
     if (pathname === "/free-book/thank-you" || pathname === "/senior-golf-warm-up/thank-you") {

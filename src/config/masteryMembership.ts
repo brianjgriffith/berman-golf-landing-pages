@@ -165,6 +165,40 @@ export const masteryMembership = {
 } as const;
 
 /**
+ * /sgm: a mirror of /mastery for the in-person events team (decided Dec 17,
+ * 2026). Same page, same prices, same perks, but its own GHL checkout forms
+ * on their own products, "Senior Golf Mastery Annual|Monthly Membership
+ * (Events)", so those sales are counted apart from ours. The GHL workflows
+ * "(TM) Purchase - Senior Golf Mastery Annual|Monthly (Events)" fire on those
+ * products: same tags/emails/Skool access as ours, plus tag `sgm events sale`.
+ * Unlinked and noindex. Change copy/prices in `masteryMembership` above and
+ * both pages follow.
+ */
+export const eventsMembership = {
+  ...masteryMembership,
+  path: "/sgm",
+  thankYouPath: "/sgm/thank-you",
+  monthly: {
+    ...masteryMembership.monthly,
+    checkoutPath: "/sgm/checkout/monthly",
+    checkoutForm: { formId: "wNIIDBlaNPJmHYeHGcTK", formName: "(TM) SGM - Monthly (Events)", height: 1100 },
+  },
+  annual: {
+    ...masteryMembership.annual,
+    checkoutPath: "/sgm/checkout/annual",
+    checkoutForm: { formId: "iZkdL2jmVIdawOQ1k0dl", formName: "(TM) SGM - Annual (Events)", height: 1082 },
+  },
+};
+
+export type SgmChannel = "mastery" | "events";
+
+/** The membership config for a sales channel: /mastery (ours) or /sgm (events team). */
+export function membershipFor(channel: SgmChannel = "mastery"): typeof masteryMembership {
+  // Same shape; only paths and form IDs differ, so the cast is safe.
+  return channel === "events" ? (eventsMembership as unknown as typeof masteryMembership) : masteryMembership;
+}
+
+/**
  * BLACK FRIDAY SPECIAL (decided on the Nov 18, 2026 call with Jake).
  *
  * Opens at the Thu Nov 19 free class, closes Mon Nov 30 at midnight ET (the

@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { masteryMembership as mm, blackFriday as bf, december as dec, usd, type AnnualPerks } from "@/config/masteryMembership";
+import { masteryMembership as mm, membershipFor, blackFriday as bf, december as dec, usd, type AnnualPerks, type SgmChannel } from "@/config/masteryMembership";
 
 function Check({ className = "w-5 h-5 text-green-500" }: { className?: string }) {
   return (
@@ -122,11 +122,15 @@ export default function MasteryMembershipPage({
   bonusLive,
   blackFridayLive,
   perks,
+  channel = "mastery",
 }: {
   bonusLive: boolean;
   blackFridayLive: boolean;
   perks: AnnualPerks;
+  /** "events" renders the /sgm mirror: its own checkout paths. */
+  channel?: SgmChannel;
 }) {
+  const mm = membershipFor(channel);
   const faqs = buildFaqs(bonusLive, perks, blackFridayLive);
   // December perks show once Black Friday is over (annual only).
   const showDec = !blackFridayLive;
