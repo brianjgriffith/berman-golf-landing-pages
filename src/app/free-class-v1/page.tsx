@@ -5,7 +5,6 @@ import WhatYoullLearn from "@/components/WhatYoullLearn";
 import WalkAwayWith from "@/components/WalkAwayWith";
 import BonusGift from "@/components/BonusGift";
 import WhoThisIsFor from "@/components/WhoThisIsFor";
-import VideoTransition from "@/components/VideoTransition";
 import Instructor from "@/components/Instructor";
 import Testimonials from "@/components/Testimonials";
 import RegistrationForm from "@/components/RegistrationForm";
@@ -30,7 +29,6 @@ export default function FreeClassV1Page() {
       <WalkAwayWith />
       <BonusGift />
       <WhoThisIsFor />
-      <VideoTransition />
       <Instructor />
       <Testimonials />
       <RegistrationForm workshops={workshops} />

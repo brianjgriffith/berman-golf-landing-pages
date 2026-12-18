@@ -7,7 +7,6 @@ import WhatYoullLearn from "@/components/WhatYoullLearn";
 import WalkAwayWith from "@/components/WalkAwayWith";
 import BonusGift from "@/components/BonusGift";
 import WhoThisIsFor from "@/components/WhoThisIsFor";
-import VideoTransition from "@/components/VideoTransition";
 import Instructor from "@/components/Instructor";
 import JakeQuote from "@/components/JakeQuote";
 import Testimonials from "@/components/Testimonials";
@@ -54,7 +53,6 @@ export default function FreeClassPage() {
     <main className="min-h-screen">
       <Header />
       <HeroV2 workshops={workshops} evergreen={isEvergreen} />
-      <VideoTransition />
       <StatStrip />
       <WrongVsRight />
       <WhatYoullLearn />

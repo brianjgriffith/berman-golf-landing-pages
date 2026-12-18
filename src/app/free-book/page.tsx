@@ -6,7 +6,6 @@ import BookHero from "@/components/BookHero";
 import BookVSL from "@/components/BookVSL";
 import BookWhatYoullLearn from "@/components/BookWhatYoullLearn";
 import BookTestimonials from "@/components/BookTestimonials";
-import VideoTransition from "@/components/VideoTransition";
 import Instructor from "@/components/Instructor";
 import BookForm from "@/components/BookForm";
 import Footer from "@/components/Footer";
@@ -30,7 +29,6 @@ export default function FreeBookPage() {
       <BookVSL />
       <BookWhatYoullLearn />
       <BookTestimonials />
-      <VideoTransition />
       <Instructor />
       <BookForm />
       <Footer />
