@@ -22,7 +22,8 @@ export default function Header({ banner }: { banner?: ReactNode } = {}) {
       pathname === "/20-more-yards/thank-you" ||
       pathname === "/senior-golf-mastery/thank-you" ||
       pathname === masteryMembership.thankYouPath ||
-      pathname === eventsMembership.thankYouPath
+      pathname === eventsMembership.thankYouPath ||
+      pathname === "/free-class-intl/thank-you"
     ) {
       return { text: "Need Help?", href: "mailto:distance@bermangolf.com", isPopup: false };
     }
