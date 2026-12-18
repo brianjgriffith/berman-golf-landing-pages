@@ -17,7 +17,7 @@ import IntlBanner from "./IntlBanner";
 import { intlClass, intlClassOver } from "@/config/intlClass";
 
 export const metadata: Metadata = {
-  title: "Free Live Class for Golfers Outside the US | Dr. Jake Berman",
+  title: "Free Live Class, Timed for Golfers Outside the US | Dr. Jake Berman",
   description:
     "Gain 20-50 yards without rebuilding your swing. A free live class with Dr. Jake Berman (PT, DPT), Sunday, December 27: 9:30 AM London, 8:30 PM Sydney.",
   robots: { index: false, follow: false },
