@@ -1,6 +1,7 @@
 import Image from "next/image";
 
-export default function BonusGift() {
+/** `evergreen`: the class is a recording, so say "watch", not "register for the workshop". */
+export default function BonusGift({ evergreen = false }: { evergreen?: boolean } = {}) {
   return (
     <section className="py-20 bg-white">
       <div className="max-w-4xl mx-auto px-4">
@@ -11,7 +12,7 @@ export default function BonusGift() {
         </div>
 
         <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-12">
-          Register Today &amp; Get a Free Copy of<br />
+          {evergreen ? "Watch The Class & Get a Free Copy of" : "Register Today & Get a Free Copy of"}<br />
           <span className="text-[#F26B4E]">The Berman Method</span>
         </h2>
 
@@ -31,7 +32,7 @@ export default function BonusGift() {
           {/* Copy */}
           <div>
             <p className="text-gray-700 text-lg leading-relaxed mb-6">
-              When you sign up for the free workshop, you&apos;ll also receive a
+              When you sign up for the free {evergreen ? "class" : "workshop"}, you&apos;ll also receive a
               complimentary digital copy of <strong>The Berman Method</strong>&mdash;the
               complete guide to adding distance back to your drives, pain-free.
             </p>
@@ -56,7 +57,7 @@ export default function BonusGift() {
               href="#register"
               className="btn-primary inline-block bg-[#F26B4E] text-white px-8 py-3 rounded-lg font-bold text-base hover:bg-[#e05a3d] uppercase tracking-wide mt-8"
             >
-              Claim Your Free Spot + Book
+              {evergreen ? "Send Me The Class + Book" : "Claim Your Free Spot + Book"}
             </a>
           </div>
         </div>

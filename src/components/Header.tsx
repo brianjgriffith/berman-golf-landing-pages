@@ -39,7 +39,7 @@ export default function Header({ banner }: { banner?: ReactNode } = {}) {
       return { text: "Choose Your Plan", href: `${masteryMembership.path}#join`, isPopup: false };
     }
     if (pathname === "/free-class" && evergreenLive()) {
-      return { text: "Watch Now", href: "#register", isPopup: false };
+      return { text: "Watch Free", href: "#register", isPopup: false };
     }
     if (pathname === masteryMembership.path || pathname === eventsMembership.path) {
       return { text: "Choose Your Plan", href: "#join", isPopup: false };

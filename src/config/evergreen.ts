@@ -44,6 +44,9 @@ export const evergreen = {
    */
   endsAt: new Date("2027-01-01T05:00:00Z"),
 
+  /** Last full day of evergreen sign-ups, shown on the page. Keep in step with endsAt. */
+  lastDayLabel: "December\u00a031", // non-breaking space: keeps the date on one line
+
   watchPath: "/free-class/watch",
 
   /** GHL form for the evergreen opt-in. Empty formId = not built yet. */

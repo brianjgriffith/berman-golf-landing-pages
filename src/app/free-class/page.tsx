@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Header from "@/components/Header";
 import HeroV2 from "@/components/HeroV2";
+import EvergreenHero from "@/components/EvergreenHero";
 import StatStrip from "@/components/StatStrip";
 import WrongVsRight from "@/components/WrongVsRight";
 import WhatYoullLearn from "@/components/WhatYoullLearn";
@@ -13,7 +14,7 @@ import Testimonials from "@/components/Testimonials";
 import RegistrationForm from "@/components/RegistrationForm";
 import Footer from "@/components/Footer";
 import { currentWorkshop, type Workshop } from "@/config/workshops";
-import { evergreen, evergreenLive, evergreenVideoId } from "@/config/evergreen";
+import { evergreenLive, evergreenVideoId } from "@/config/evergreen";
 import { openHouseOver } from "@/config/openHouse";
 import { redirect } from "next/navigation";
 
@@ -44,29 +45,29 @@ export default function FreeClassPage() {
   // the open house ends it falls back to the evergreen page (the open house
   // page links back here, so this must stop then or it would loop).
   if (isEvergreen && !evergreenVideoId() && !openHouseOver()) redirect("/open-house");
-  // In evergreen mode the "workshop" is just a carrier for the evergreen form;
-  // its date/time strings are never shown.
-  const workshops: Workshop[] = isEvergreen
-    ? [{ ...currentWorkshop(), form: evergreen.form }]
-    : [currentWorkshop()];
+  // Evergreen puts its one form in the hero (EvergreenHero); live classes keep
+  // it at the bottom (RegistrationForm).
+  const workshops: Workshop[] = [currentWorkshop()];
+  const evergreenCta = isEvergreen ? "Send Me The Free Class" : undefined;
   return (
     <main className="min-h-screen">
       <Header />
-      <HeroV2 workshops={workshops} evergreen={isEvergreen} />
+      {isEvergreen ? <EvergreenHero /> : <HeroV2 workshops={workshops} />}
       <StatStrip />
       <WrongVsRight />
       <WhatYoullLearn />
       <WalkAwayWith evergreen={isEvergreen} />
-      <BonusGift />
-      <WhoThisIsFor />
+      <BonusGift evergreen={isEvergreen} />
+      <WhoThisIsFor ctaLabel={evergreenCta} />
       <Instructor />
       <JakeQuote />
       <Testimonials
         eyebrow="Real Senior Golfers. Real Results."
         title="Don't let them tell you it's just your age."
         subtitle="Real results from golfers who refused to age out of the game."
+        ctaLabel={evergreenCta}
       />
-      <RegistrationForm workshops={workshops} evergreen={isEvergreen} />
+      {!isEvergreen && <RegistrationForm workshops={workshops} />}
       <Footer />
     </main>
   );
