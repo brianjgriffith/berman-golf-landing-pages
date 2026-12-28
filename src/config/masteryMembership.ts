@@ -403,7 +403,7 @@ export const december = {
    * 1-on-1 offer has to actually close (move `priceIncrease.at` and
    * `masteryMembership.annualBonus.endsAt` up to that moment), not keep selling.
    */
-  spotsLeft: 11 as number | null, // Dec 16: 14 of 25 sold (Brian)
+  spotsLeft: 10 as number | null, // Dec 28: 15 of 25 sold (Brian)
 } as const;
 
 export type OnboardingCall = (typeof december.onboardingCalls)[number];
