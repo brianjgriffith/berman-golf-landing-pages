@@ -80,12 +80,12 @@ function HeroImage({ photo }: { photo: HeroPhoto }) {
     return (
       <div className="relative w-full h-[400px] md:h-full">
         <Image
-          src="/free-class/hero-coaching.jpg"
-          alt="Dr. Jake Berman coaching a senior golfer at the top of his backswing"
+          src="/free-class/hero-coaching-shoulder.jpg"
+          alt="Dr. Jake Berman guiding a senior golfer’s shoulder during the backswing"
           fill
           priority
           sizes="(min-width: 768px) 50vw, 100vw"
-          className="object-cover object-[21%_50%]"
+          className="object-cover object-[50%_20%]"
         />
       </div>
     );

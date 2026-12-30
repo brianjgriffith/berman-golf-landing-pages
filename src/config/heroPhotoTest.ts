@@ -5,11 +5,14 @@
  *   coaching  Jake coaching a senior golfer
  *
  * src/proxy.ts puts each new visitor in one group, 50/50, and remembers it in a
- * cookie, so a returning visitor keeps seeing the same photo. SiteAnalytics
- * reads the same cookie and reports page views as
- *   /free-class/photo-jake            /free-class/photo-coaching
- *   /free-class/thank-you/photo-jake  /free-class/thank-you/photo-coaching
- * Sign-up rate per photo = thank-you visitors / page visitors.
+ * cookie, so a returning visitor keeps seeing the same photo.
+ *
+ * Each photo has its own GHL form (config/workshops.ts: `form` for jake,
+ * `coachingForm` for coaching), so GHL counts views and sign-ups per photo:
+ * Sites > Forms > Analytics. Both forms redirect to the same thank-you page, and
+ * both must be triggers on that class's sign-up workflow.
+ *
+ * A class with no `coachingForm` shows everyone the "jake" photo.
  *
  * To end the test, set WINNER to the photo that won.
  */

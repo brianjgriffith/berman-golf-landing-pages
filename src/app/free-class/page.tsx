@@ -60,9 +60,12 @@ export default async function FreeClassPage({ searchParams }: PageProps) {
   // page links back here, so this must stop then or it would loop).
   if (isEvergreen && !evergreenVideoId() && !openHouseOver()) redirect("/open-house");
   if (!isEvergreen) {
-    const photo =
+    const workshop = currentWorkshop();
+    const picked =
       asHeroPhoto(params.photo) ?? WINNER ?? asHeroPhoto((await headers()).get(HERO_PHOTO_HEADER)) ?? "jake";
-    return <FreeClass2027 workshop={currentWorkshop()} photo={photo} />;
+    const photo = workshop.coachingForm || WINNER ? picked : "jake";
+    const form = (photo === "coaching" && workshop.coachingForm) || workshop.form;
+    return <FreeClass2027 workshop={{ ...workshop, form }} photo={photo} />;
   }
   const evergreenCta = "Send Me The Free Class";
   return (

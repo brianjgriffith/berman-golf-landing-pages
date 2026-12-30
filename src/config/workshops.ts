@@ -6,6 +6,8 @@ export interface Workshop {
   /** Calendar-link length only; not shown on the page. */
   durationMinutes: number;
   form: { src: string; id: string; formName: string; formId: string };
+  /** Second form for the hero photo test (config/heroPhotoTest.ts). */
+  coachingForm?: Workshop["form"];
 }
 
 // December 2026: a free class every Tuesday at 2 PM ET, each followed by a
@@ -56,9 +58,8 @@ export const workshops: Workshop[] = [
     time: "2:00 PM ET",
     start: new Date("2027-01-05T19:00:00Z"),
     durationMinutes: 90,
-    // ⚠️ GHL form not built yet: until formId is set the page shows
-    // "registration opens shortly". Set its redirect to /free-class/thank-you.
     form: ghlForm("Tuwf0FWwquTVMTEmoJLe", "(TM) 01.05.27 Webclass Sign Up Page"),
+    coachingForm: ghlForm("s9qvVaCwD2rfc8eUqRSC", "(TM) 01.05.27 Webclass Sign Up Page - Photo B (Coaching)"),
   },
 ];
 
