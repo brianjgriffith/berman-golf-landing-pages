@@ -1,9 +1,8 @@
 import Image from "next/image";
 import Script from "next/script";
-import { Figtree } from "next/font/google";
-import type { ReactNode } from "react";
 import type { Workshop } from "@/config/workshops";
 import type { HeroPhoto } from "@/config/heroPhotoTest";
+import { Band, BODY, figtree, Footer2027, H2, Wordmark, WRAP, WayCard } from "@/components/look2027";
 
 // The live-class version of /free-class, from Jan 1, 2027. The evergreen
 // ("watch now") version still uses the older components.
@@ -11,12 +10,7 @@ import type { HeroPhoto } from "@/config/heroPhotoTest";
 // The three steps are the three drills Jake teaches in the class: turn, load,
 // then sequence ("body first"), always in that order.
 
-const figtree = Figtree({ subsets: ["latin"], weight: ["400", "500", "700", "800", "900"] });
-
 const CTA = "Save my free spot";
-const H2 = "text-4xl md:text-[56px] leading-[1.06] font-black tracking-[-0.025em] text-balance";
-const BODY = "text-xl md:text-[23px] leading-normal";
-const WRAP = "max-w-[1440px] mx-auto px-5 md:px-16";
 
 const oldWay = [
   "Learn another swing technique",
@@ -121,30 +115,6 @@ function WhenLine({ workshop }: { workshop: Workshop }) {
   );
 }
 
-function WayCard({ title, rows, mark, className }: { title: string; rows: string[]; mark: string; className: string }) {
-  return (
-    <div className={`rounded-[20px] px-6 py-7 md:p-11 ${className}`}>
-      <h3 className="text-[28px] md:text-[38px] font-black tracking-[-0.02em] mb-5 md:mb-7">{title}</h3>
-      <ul className="space-y-3.5 md:space-y-5">
-        {rows.map((row) => (
-          <li key={row} className="flex gap-3.5 text-[21px] md:text-[26px] leading-[1.3] font-bold">
-            <span aria-hidden="true">{mark}</span>
-            <span>{row}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-function Band({ className, children, id }: { className: string; children: ReactNode; id?: string }) {
-  return (
-    <section id={id} className={`py-12 md:py-[88px] ${className}`}>
-      <div className={WRAP}>{children}</div>
-    </section>
-  );
-}
-
 export default function FreeClass2027({ workshop, photo }: { workshop: Workshop; photo: HeroPhoto }) {
   // "Tuesday, January 5th" → "January 5"
   const shortDate = workshop.date.split(", ").pop()!.replace(/(\d+)(st|nd|rd|th)$/, "$1");
@@ -152,9 +122,7 @@ export default function FreeClass2027({ workshop, photo }: { workshop: Workshop;
   return (
     <main className={`${figtree.className} bg-white text-[#111820]`}>
       <header className={`${WRAP} py-4 flex items-center justify-between gap-4`}>
-        <span className="text-[22px] font-black tracking-[-0.01em]">
-          <span className="text-[#c8411a]">BERMAN</span>GOLF
-        </span>
+        <Wordmark />
         <a href="#register" className="hidden md:inline text-lg font-extrabold underline underline-offset-4">{CTA}</a>
       </header>
 
@@ -276,14 +244,7 @@ export default function FreeClass2027({ workshop, photo }: { workshop: Workshop;
         </div>
       </Band>
 
-      <footer className="bg-[#111820] text-white">
-        <div className={`${WRAP} py-8 flex flex-col md:flex-row justify-between gap-3 text-lg`}>
-          <p>&copy; {new Date().getFullYear()} Berman Golf</p>
-          <p>
-            Questions? <a className="font-bold underline underline-offset-4" href="mailto:distance@bermangolf.com">distance@bermangolf.com</a>
-          </p>
-        </div>
-      </footer>
+      <Footer2027 />
       <Script src="https://link.physiofunnels.com/js/form_embed.js" strategy="lazyOnload" />
     </main>
   );

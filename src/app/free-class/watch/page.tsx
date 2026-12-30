@@ -103,7 +103,8 @@ export default function FreeClassWatchPage() {
             </h2>
             <p className="font-serif text-center text-[#1a365d]/75 mb-8 max-w-xl mx-auto">
               Senior Golf Mastery is the whole system, with me in your corner. Annual is{" "}
-              <strong className="text-[#1a365d]">{mm.annual.price}{mm.annual.cadence}</strong>, and it comes with:
+              <strong className="text-[#1a365d]">{mm.annual.price}{mm.annual.cadence}</strong>
+              {perks.fee > 0 && ` plus a one-time $${perks.fee} onboarding fee`}, and it comes with:
             </p>
 
             <ul className="space-y-3 mb-8">

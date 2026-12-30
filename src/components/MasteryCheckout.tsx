@@ -36,6 +36,7 @@ export default function MasteryCheckout({
   const plan: MasteryPlan = mm[planKey];
   const other: MasteryPlan = planKey === "monthly" ? mm.annual : mm.monthly;
   const isAnnual = planKey === "annual";
+  const fee = perks?.fee ?? 0;
   const { formId, formName, height } = plan.checkoutForm;
 
   useEffect(() => {
@@ -88,12 +89,15 @@ export default function MasteryCheckout({
                 <p className="text-sm text-gray-500 uppercase tracking-wide font-semibold mb-1">
                   {plan.label} Membership
                 </p>
-                {isAnnual && <p className="text-gray-400 line-through font-semibold">{mm.annualCompareAt}</p>}
+                {isAnnual && fee === 0 && <p className="text-gray-400 line-through font-semibold">{mm.annualCompareAt}</p>}
                 <p className="text-4xl font-bold text-gray-900">
                   {plan.price}
                   <span className="text-xl text-gray-500 font-normal">{plan.cadence}</span>
                 </p>
-                {isAnnual && <p className="text-green-600 font-semibold text-sm mt-1">You save {mm.annualSavings}</p>}
+                {isAnnual && fee === 0 && <p className="text-green-600 font-semibold text-sm mt-1">You save {mm.annualSavings}</p>}
+                {isAnnual && fee > 0 && (
+                  <p className="text-gray-900 font-semibold mt-1">+ {usd(fee)} one-time onboarding fee</p>
+                )}
               </div>
 
               <div className="border-t border-gray-100 pt-4">
@@ -184,13 +188,15 @@ export default function MasteryCheckout({
                 </>
               ) : (
                 <>
-                  <p className="text-gray-900 font-semibold mb-2">Want to save {mm.annualSavings}?</p>
+                  <p className="text-gray-900 font-semibold mb-2">{fee > 0 ? "Want to be set up with Jake?" : `Want to save ${mm.annualSavings}?`}</p>
                   <p className="text-gray-600 text-sm mb-3">
                     Go annual for {other.price}{other.cadence}
                     {bonusLive
                       ? ` and get live group onboarding with Dr. Jake, a ticket to his 2027 in-person workshops, and a free 1-on-1 session with Dr. Jake (${mm.annualBonus.value} value) — through ${mm.annualBonus.endsLabel}.`
                       : blackFridayLive
                       ? ` and get the Black Friday bonuses (${usd(bf.bonusTotal)} value), including the live kickoff call with Dr. Jake — through ${bf.endsLabel}.`
+                      : fee > 0
+                      ? `, plus a one-time ${usd(fee)} onboarding fee. You get live group onboarding with Dr. Jake and a ticket to his 2027 in-person workshops.`
                       : showDec
                       ? ` — ${mm.annualSavings} less than twelve months of monthly — and get live group onboarding with Dr. Jake plus a ticket to his 2027 in-person workshops.${perks?.priceLockLive ? ` Annual goes up ${dec.priceIncrease.increaseLabel} on January 1.` : ""}`
                       : ` — that's ${mm.annualSavings} less than twelve months of monthly.`}

@@ -1,12 +1,9 @@
-import MasteryMembershipPage from "./MasteryMembershipPage";
-import { annualBonusLive, annualPerks, blackFridayLive } from "@/config/masteryMembership";
+import MasterySalesPage from "@/components/MasterySalesPage";
 
-// Per request, not prerendered: the bonuses, the next onboarding group and
-// the Jan 1 price notice all change at fixed instants
-// (config/masteryMembership.ts), and the page has to follow them then, not at
-// the next deploy.
+// Per request, not prerendered: the page, the bonuses and the fee all change
+// at fixed instants (config/masteryMembership.ts).
 export const dynamic = "force-dynamic";
 
-export default function MasteryPage() {
-  return <MasteryMembershipPage bonusLive={annualBonusLive()} blackFridayLive={blackFridayLive()} perks={annualPerks()} />;
+export default function MasteryPage({ searchParams }: { searchParams: Promise<{ preview?: string }> }) {
+  return <MasterySalesPage channel="mastery" searchParams={searchParams} />;
 }

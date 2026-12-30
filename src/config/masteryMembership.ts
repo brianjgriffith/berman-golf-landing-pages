@@ -422,7 +422,35 @@ export function priceLockLive(now: number = Date.now()): boolean {
  * Plain strings for the client components (Dates don't cross the server/client
  * boundary). Black Friday takes precedence while it's live.
  */
+/**
+ * The one-time onboarding fee on annual: $0 through Dec 31, then
+ * `december.priceIncrease.fee`, except on the night of the Jan 5 class, when
+ * it's waived for everyone who joins by midnight ET.
+ *
+ * With the fee, the first year of annual costs MORE than twelve months of
+ * monthly, so pages must not show `annualSavings` or `annualCompareAt` while
+ * this is above 0.
+ *
+ * The GHL annual checkout has to charge the same amount.
+ */
+export const onboardingFeeWaiver = {
+  // Tue Jan 5, 2027, 2:00 PM ET (class starts) to midnight ET.
+  from: new Date("2027-01-05T19:00:00Z"),
+  until: new Date("2027-01-06T05:00:00Z"),
+  label: "midnight ET tonight, January 5",
+};
+
+export function onboardingFeeWaived(now: number = Date.now()): boolean {
+  return now >= onboardingFeeWaiver.from.getTime() && now < onboardingFeeWaiver.until.getTime();
+}
+
+export function onboardingFee(now: number = Date.now()): number {
+  return priceLockLive(now) || onboardingFeeWaived(now) ? 0 : december.priceIncrease.fee;
+}
+
 export interface AnnualPerks {
+  /** One-time fee on annual right now. No savings claims while it's above 0. */
+  fee: number;
   onboarding: { label: string; short: string; joinByLabel: string } | null;
   priceLockLive: boolean;
   /** "Only N more at this price", or null when hidden / after Jan 1. */
@@ -432,6 +460,7 @@ export interface AnnualPerks {
 export function annualPerks(now: number = Date.now()): AnnualPerks {
   const call = nextOnboarding(now);
   return {
+    fee: onboardingFee(now),
     onboarding: call ? { label: call.label, short: call.short, joinByLabel: call.joinByLabel } : null,
     priceLockLive: priceLockLive(now),
     spotsLeft: priceLockLive(now) ? december.spotsLeft : null,
