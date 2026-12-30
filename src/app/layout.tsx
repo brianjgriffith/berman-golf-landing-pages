@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Anton, Source_Serif_4, Archivo_Black, Alfa_Slab_One } from "next/font/google";
+import SiteAnalytics from "@/components/SiteAnalytics";
 import "./globals.css";
 
 const inter = Inter({
@@ -55,6 +56,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${inter.variable} ${anton.variable} ${sourceSerif.variable} ${archivoBlack.variable} ${alfaSlab.variable} antialiased`}>
         {children}
+        <SiteAnalytics />
       </body>
     </html>
   );
